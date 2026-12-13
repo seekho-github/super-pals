@@ -20,13 +20,18 @@ Open `index.html` in a browser. No build step, no dependencies.
 
 ## Put it online with GitHub Pages
 
+The workflow in `.github/workflows/pages.yml` publishes the game automatically every time you push to `main`.
+
 1. Create a new repository on GitHub (for example `super-pals-sky-town`).
-2. Upload all the files in this folder (`index.html`, `game.js`, `README.md`, `.nojekyll`) to the **root** of the repository and commit.
-3. Go to **Settings > Pages**. Under **Build and deployment**, set **Source** to **Deploy from a branch**, choose branch **main** and folder **/ (root)**, then **Save**.
-4. After a minute or two the game is live at `https://YOUR-USERNAME.github.io/REPOSITORY-NAME/`.
+2. Upload everything in this folder to the **root** of the repository, including the hidden `.github` folder, and commit to `main`.
+3. Go to **Settings > Pages**. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+4. Open the **Actions** tab. The "Deploy to GitHub Pages" run starts on its own (or press **Run workflow**). When it turns green, the game is live at `https://YOUR-USERNAME.github.io/REPOSITORY-NAME/`.
+
+Every later push to `main` redeploys the site.
 
 ## Files
 
 - `index.html`: page and canvas
 - `game.js`: the whole game (level data, characters, physics, drawing, sound)
+- `.github/workflows/pages.yml`: deploys the site with GitHub Actions
 - `.nojekyll`: tells GitHub Pages to serve the files as they are
